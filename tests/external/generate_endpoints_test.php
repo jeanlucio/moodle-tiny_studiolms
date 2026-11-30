@@ -67,6 +67,8 @@ final class generate_endpoints_test extends advanced_testcase {
         assign_capability('tiny/studiolms:use', CAP_ALLOW, $role, $context->id);
         role_assign($role, $teacher->id, $context->id);
         $this->setUser($teacher);
+        // Every AI request needs the site's AI usage policy accepted.
+        \core_ai\manager::user_policy_accepted((int) $GLOBALS['USER']->id, \context_system::instance()->id);
     }
 
     #[\Override]

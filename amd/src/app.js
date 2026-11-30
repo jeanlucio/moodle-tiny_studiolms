@@ -2264,11 +2264,48 @@ const ensureAiPolicy = async() => {
     }
 
     const modal = await PolicyModal.create();
-    // Whichever way the dialogue closes, the answer is read back from the policy module: accepting sets it
-    // at once, so it does not depend on the order in which the dialogue's own handlers run.
-    return new Promise((resolve) => {
-        modal.getRoot().on(ModalEvents.hidden, async() => resolve(Boolean(await Policy.getPolicyStatus(Config.userId))));
+    // Whichever way the dialogue closes, the answer is read back from the policy module. The accept button of the
+    // core closes the dialogue before it records the answer, both in the same click: the answer is read once that
+    // click is over, or the dialogue reads as declined and the tab does not open.
+    const accepted = await new Promise((resolve) => {
+        modal.getRoot().on(ModalEvents.hidden, async() => {
+            await afterThisEvent();
+            resolve(Boolean(await Policy.getPolicyStatus(Config.userId)));
+        });
     });
+    return accepted && await policyRecordedOnServer();
+};
+
+/**
+ * Waits until the event being handled is over.
+ *
+ * @returns {Promise<void>}
+ */
+const afterThisEvent = () => new Promise(resolve => setTimeout(resolve));
+
+/**
+ * Waits until the server has recorded the acceptance of the AI usage policy.
+ *
+ * The accept button of the core records the answer with a request it does not wait for, and the server refuses an
+ * AI request from a user who has not accepted the policy: the request that follows the dialogue must not overtake
+ * the one that records the answer.
+ *
+ * @returns {Promise<boolean>} True once the server has the answer, false if it never arrives.
+ */
+const policyRecordedOnServer = async() => {
+    const {getPolicyStatus} = await import('core_ai/repository');
+    for (let check = 0; check < 10; check++) {
+        try {
+            const {status} = await getPolicyStatus(Config.userId);
+            if (status) {
+                return true;
+            }
+        } catch (error) {
+            return false;
+        }
+        await new Promise(resolve => setTimeout(resolve, 300));
+    }
+    return false;
 };
 
 /**

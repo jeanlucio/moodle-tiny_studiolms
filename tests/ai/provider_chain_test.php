@@ -48,9 +48,13 @@ final class provider_chain_test extends advanced_testcase {
 
     #[\Override]
     protected function setUp(): void {
+        global $USER;
+
         parent::setUp();
         $this->resetAfterTest();
         $this->setAdminUser();
+        // Every AI request needs the site's AI usage policy accepted.
+        \core_ai\manager::user_policy_accepted((int) $USER->id, \context_system::instance()->id);
     }
 
     #[\Override]
@@ -125,6 +129,25 @@ final class provider_chain_test extends advanced_testcase {
         $this->assertFalse($result['success']);
         $this->assertFalse($result['attempted']);
         $this->assertSame('', $result['data']);
+    }
+
+    /**
+     * Nothing is sent for a user who has not accepted the site's AI usage policy, even with a source available.
+     *
+     * Regression test: only the editor asked for the policy, so a direct call to a web service reached the provider.
+     */
+    public function test_a_user_who_has_not_accepted_the_policy_is_refused(): void {
+        $mock = $this->install_core_ai_manager();
+        $mock->expects($this->never())->method('process_action');
+        $this->setUser($this->getDataGenerator()->create_user());
+
+        try {
+            provider_chain::send('system', 'user', true, 'label', \context_system::instance());
+            $this->fail('A user who has not accepted the policy must be refused.');
+        } catch (\moodle_exception $e) {
+            $this->assertSame('error_aipolicy', $e->errorcode);
+            $this->assertSame('tiny_studiolms', $e->module);
+        }
     }
 
     /**

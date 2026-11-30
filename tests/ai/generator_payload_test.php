@@ -49,6 +49,8 @@ final class generator_payload_test extends advanced_testcase {
         parent::setUp();
         $this->resetAfterTest();
         $this->setAdminUser();
+        // Every AI request needs the site's AI usage policy accepted.
+        \core_ai\manager::user_policy_accepted((int) $GLOBALS['USER']->id, \context_system::instance()->id);
     }
 
     #[\Override]

@@ -207,6 +207,7 @@ $string['default_tab_title'] = 'Tab {$a}';
 $string['default_textbox_text'] = 'Type your text here.';
 $string['design_colors'] = 'Design & Colors';
 $string['editing_suffix'] = '(editing)';
+$string['error_aipolicy'] = 'You have not accepted this site\'s AI usage policy yet. Reload the page and accept it to use the AI features.';
 $string['error_generic'] = 'Error';
 $string['error_preview'] = 'Preview error.';
 $string['error_preview_failed'] = 'Preview failed.';

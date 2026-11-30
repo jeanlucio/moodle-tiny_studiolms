@@ -148,10 +148,7 @@ class plugininfo extends plugin implements plugin_with_buttons, plugin_with_conf
     private static function ai_policy_agreed(): bool {
         global $USER;
 
-        if (!class_exists(\core_ai\manager::class) || !method_exists(\core_ai\manager::class, 'get_user_policy_status')) {
-            return true;
-        }
-        return \core_ai\manager::get_user_policy_status((int) $USER->id);
+        return \tiny_studiolms\local\ai_policy::agreed((int) $USER->id);
     }
 
     /**

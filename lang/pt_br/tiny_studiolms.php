@@ -207,6 +207,7 @@ $string['default_tab_title'] = 'Aba {$a}';
 $string['default_textbox_text'] = 'Digite o seu texto aqui.';
 $string['design_colors'] = 'Cores e design';
 $string['editing_suffix'] = '(em edição)';
+$string['error_aipolicy'] = 'Você ainda não aceitou a política de uso de IA deste site. Recarregue a página e aceite-a para usar os recursos de IA.';
 $string['error_generic'] = 'Ocorreu um erro. Tente novamente.';
 $string['error_preview'] = 'Erro na pré-visualização';
 $string['error_preview_failed'] = 'Falha na pré-visualização.';

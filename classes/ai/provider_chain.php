@@ -71,6 +71,13 @@ class provider_chain {
         string $description,
         \context $context
     ): array {
+        global $USER;
+
+        // The editor asks for the policy before an AI tab opens; this stops a direct call to a web service.
+        if (self::has_ai($context)) {
+            \tiny_studiolms\local\ai_policy::require_agreed((int) $USER->id);
+        }
+
         $result = ['success' => false, 'data' => '', 'provider' => '', 'message' => '', 'attempted' => false];
 
         if (class_exists(\local_aihub\ai::class) && \local_aihub\ai::is_available()) {
