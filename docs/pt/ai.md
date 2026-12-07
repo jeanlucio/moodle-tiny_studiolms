@@ -16,7 +16,11 @@ Cada requisição segue, nesta ordem, para:
 | Ordem | Fonte |
 |------|--------|
 | 1 | **Central de IA (`local_aihub`)** — plugin complementar opcional. Resolve primeiro a chave pessoal do professor, depois a chave do site (Google Gemini, Groq, DeepSeek ou qualquer endpoint compatível com OpenAI), e registra o uso por plugin. |
-| 2 | **Moodle AI (`core_ai`)** — o subsistema nativo, usado quando a Central não está instalada ou não consegue atender. Roda no contexto real do curso ou atividade e respeita "Permitir ferramentas de IA para este curso" nas versões do Moodle que têm essa opção. |
+| 2 | **Moodle AI (`core_ai`)** — o subsistema nativo, usado quando a Central não está instalada ou não consegue atender. Roda no contexto real do curso ou atividade. |
+
+Quando um curso desliga "Permitir ferramentas de IA para este curso" (ou uma atividade desliga
+"Permitir ferramentas de IA nesta atividade", Moodle 5.1+), as abas de IA mostram o aviso e nada é
+enviado a nenhuma das duas fontes, a Central de IA incluída.
 
 Quando nenhuma das duas está disponível, as abas de IA mostram um aviso curto no lugar do gerador.
 Se a Central de IA estiver instalada e com chaves pessoais habilitadas, o aviso leva o professor

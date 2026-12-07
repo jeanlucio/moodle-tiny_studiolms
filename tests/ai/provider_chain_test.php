@@ -260,7 +260,7 @@ final class provider_chain_test extends advanced_testcase {
     }
 
     /**
-     * A course where "Enable AI tools" is off hides the core_ai path: nothing is offered or attempted.
+     * A course where "Enable AI tools" is off is offered no AI and core_ai is never called.
      */
     public function test_core_ai_disabled_in_context_is_not_used(): void {
         if (!method_exists(manager::class, 'is_action_enabled_in_context')) {
@@ -273,10 +273,45 @@ final class provider_chain_test extends advanced_testcase {
         $manager->expects($this->never())->method('process_action');
 
         $this->assertFalse(provider_chain::has_ai($context));
-        $result = provider_chain::send('system', 'user', false, 'label', $context);
+        $this->assert_refused_in_course($context);
+    }
 
-        $this->assertFalse($result['success']);
-        $this->assertFalse($result['attempted']);
+    /**
+     * A course where "Enable AI tools" is off sends nothing to the AI Hub either, even with a hub key.
+     *
+     * Regression test: the switch was only checked on the core_ai path, after the hub.
+     */
+    public function test_hub_is_not_used_where_the_course_turned_ai_off(): void {
+        global $DB;
+        if (!method_exists(manager::class, 'is_action_enabled_in_context')) {
+            $this->markTestSkipped('The per-context AI toggle does not exist on this Moodle version.');
+        }
+        $client = $this->install_hub_stub(true, '{"ok":true}');
+        $course = $this->getDataGenerator()->create_course();
+        $other = $this->getDataGenerator()->create_course();
+        $DB->set_field('course', 'enableaitools', 0, ['id' => $course->id]);
+        $context = \context_course::instance($course->id);
+
+        $this->assertFalse(provider_chain::has_ai($context));
+        $this->assert_refused_in_course($context);
+        $this->assertSame([], $client->calls);
+        $this->assertFalse(provider_chain::enabled_in_context($context));
+        $this->assertTrue(provider_chain::enabled_in_context(\context_course::instance($other->id)));
+        $this->assertTrue(provider_chain::enabled_in_context(\context_system::instance()));
+    }
+
+    /**
+     * Asserts that a request from the context is refused because the AI tools are off there.
+     *
+     * @param \context $context The context.
+     */
+    private function assert_refused_in_course(\context $context): void {
+        try {
+            provider_chain::send('system', 'user', false, 'label', $context);
+            $this->fail('A request was sent from a course with the AI tools turned off.');
+        } catch (\moodle_exception $e) {
+            $this->assertSame('ai_disabledincourse', $e->errorcode);
+        }
     }
 
     /**

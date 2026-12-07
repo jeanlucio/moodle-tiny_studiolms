@@ -40,17 +40,46 @@ class provider_chain {
     /**
      * Returns true when at least one AI source can serve a request in the given context.
      *
-     * local_aihub has no per-course scoping of its own, so only the core_ai path depends on the
-     * context (to honour a course/module-level "Enable AI tools" override).
+     * A context whose course (or activity) has the AI tools turned off has none, whatever source
+     * the site offers.
      *
      * @param \context $context Context the AI feature is offered in.
      * @return bool
      */
     public static function has_ai(\context $context): bool {
+        if (!self::enabled_in_context($context)) {
+            return false;
+        }
         if (class_exists(\local_aihub\ai::class) && \local_aihub\ai::is_available()) {
             return true;
         }
-        return self::has_core_ai($context);
+        return self::has_core_ai();
+    }
+
+    /**
+     * Tells whether the course (or the activity) of a context has the AI tools turned on.
+     *
+     * The switch says whether the course accepts AI tools at all, whoever provides them, so it
+     * holds for the AI Hub as well as for core_ai: the hub never learns which course a request
+     * comes from and cannot check it itself. Core answers from Moodle 5.1; before it there is no
+     * such switch and the answer is yes, as it always is outside a course.
+     *
+     * @param \context $context Context the AI feature is offered or used in.
+     * @return bool
+     */
+    public static function enabled_in_context(\context $context): bool {
+        if (!class_exists(\core_ai\manager::class) || !class_exists(\core_ai\aiactions\generate_text::class)) {
+            return true;
+        }
+        try {
+            $manager = \core\di::get(\core_ai\manager::class);
+        } catch (\Throwable $e) {
+            return true;
+        }
+        if (!method_exists($manager, 'is_action_enabled_in_context')) {
+            return true;
+        }
+        return (bool) $manager->is_action_enabled_in_context($context, \core_ai\aiactions\generate_text::class);
     }
 
     /**
@@ -63,6 +92,7 @@ class provider_chain {
      * @param \context $context Context the request is made in.
      * @return array Keys: success (bool), data (string), provider (string), message (string),
      *               attempted (bool — false when no AI source was available at all).
+     * @throws \moodle_exception When the AI tools are turned off in the context.
      */
     public static function send(
         string $system,
@@ -72,6 +102,11 @@ class provider_chain {
         \context $context
     ): array {
         global $USER;
+
+        // Checked here as well as before the AI tabs are shown: a web service can be called directly.
+        if (!self::enabled_in_context($context)) {
+            throw new \moodle_exception('ai_disabledincourse', 'tiny_studiolms');
+        }
 
         // The editor asks for the policy before an AI tab opens; this stops a direct call to a web service.
         if (self::has_ai($context)) {
@@ -94,7 +129,7 @@ class provider_chain {
             }
         }
 
-        if (self::has_core_ai($context)) {
+        if (self::has_core_ai()) {
             $coreresult = self::call_core_ai($system, $user, $context);
             // When both sources fail, keep the hub's failure: its message carries the real cause (e.g. an
             // invalid key), which core_ai's generic failure would mask.
@@ -107,13 +142,11 @@ class provider_chain {
     }
 
     /**
-     * Returns true when core_ai has a text-generation provider enabled and, on Moodle versions
-     * that support it, AI tools are not disabled for this context.
+     * Returns true when core_ai has a text-generation provider enabled.
      *
-     * @param \context $context Context the AI feature is offered or used in.
      * @return bool
      */
-    private static function has_core_ai(\context $context): bool {
+    private static function has_core_ai(): bool {
         if (
             !class_exists(\core_ai\manager::class)
             || !class_exists(\core_ai\aiactions\generate_text::class)
@@ -125,35 +158,10 @@ class provider_chain {
             $actionclass = \core_ai\aiactions\generate_text::class;
             $manager = \core\di::get(\core_ai\manager::class);
             $providers = $manager->get_providers_for_actions([$actionclass], true);
-            if (empty($providers[$actionclass])) {
-                return false;
-            }
-            return self::action_enabled_in_context($manager, $context, $actionclass);
+            return !empty($providers[$actionclass]);
         } catch (\Throwable $e) {
             return false;
         }
-    }
-
-    /**
-     * Checks the per-course/per-module "Enable AI tools" override when the running Moodle supports it.
-     *
-     * core_ai\manager::is_action_enabled_in_context() does not exist on Moodle 4.5, so the check is
-     * skipped there — never blocking — exactly like every other method_exists() guarded integration.
-     *
-     * @param \core_ai\manager $manager The AI manager.
-     * @param \context $context Context the request is made in.
-     * @param string $actionclass Fully qualified AI action class name.
-     * @return bool
-     */
-    private static function action_enabled_in_context(
-        \core_ai\manager $manager,
-        \context $context,
-        string $actionclass
-    ): bool {
-        if (!method_exists($manager, 'is_action_enabled_in_context')) {
-            return true;
-        }
-        return $manager->is_action_enabled_in_context($context, $actionclass);
     }
 
     /**

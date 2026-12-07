@@ -37,6 +37,9 @@ pré-visualização do editor:
 
 * Nenhuma chave de API é armazenada e nenhuma requisição HTTP a provedor de IA é feita por este
   plugin — veja [IA e Serviços de Terceiros](#ai).
+* Onde um curso ou uma atividade desligou as ferramentas de IA (Moodle 5.1+), o servidor recusa o
+  pedido de IA antes de escolher uma fonte, então nem a Central de IA nem o `core_ai` recebem nada,
+  mesmo numa chamada direta ao web service.
 
 ### Privacy API
 

@@ -1,13 +1,13 @@
 # 🧪 Testes Automatizados
 
-O StudioLMS inclui **278 casos de teste PHPUnit**, **355 testes de JavaScript** e uma suíte Behat com **85 cenários**, executados
+O StudioLMS inclui **284 casos de teste PHPUnit**, **355 testes de JavaScript** e uma suíte Behat com **85 cenários**, executados
 em todo push de CI na matriz completa (Moodle 4.5 → 5.x, PostgreSQL e MariaDB).
 
 ### PHPUnit — Testes Unitários e de Integração
 
 | Área | Arquivos de teste | Casos |
 |------|-------------------:|------:|
-| IA (`ai/`, aviso das abas de IA — cadeia de provedores, geradores, interpretação do payload, chat) | 5 | 65 |
+| IA (`ai/`, `local/ai_policy`, aviso das abas de IA — cadeia de provedores, geradores, interpretação do payload, chat, política de uso) | 6 | 71 |
 | Web services de IA (`external/generate_*`, `generate_endpoints`, `chat_message`) | 13 | 42 |
 | Web services de modelos (salvar, buscar, apagar, favoritar, importar, exportar) | 6 | 56 |
 | Eventos | 3 | 10 |
@@ -15,7 +15,7 @@ em todo push de CI na matriz completa (Moodle 4.5 → 5.x, PostgreSQL e MariaDB)
 | Integração com o editor (`plugininfo`, hook callbacks, folha de estilo do editor) | 3 | 23 |
 | Modelos e presets (cartão, gráficos, classes de hover, alinhamento e largura dos blocos, layouts prontos, textos) | 10 | 56 |
 | Definições do banco e gerador de dados | 2 | 5 |
-| **Total** | **43** | **278** |
+| **Total** | **44** | **284** |
 
 ```bash
 vendor/bin/phpunit --testsuite tiny_studiolms_testsuite

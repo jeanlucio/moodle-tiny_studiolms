@@ -16,7 +16,11 @@ order, to:
 | Order | Source |
 |------|--------|
 | 1 | **AI Hub (`local_aihub`)** — optional companion plugin. Resolves the teacher's personal key first, then the site key (Google Gemini, Groq, DeepSeek or any OpenAI-compatible endpoint), and logs usage per plugin. |
-| 2 | **Moodle AI (`core_ai`)** — the built-in subsystem, used when the hub is not installed or cannot serve the request. It runs in the real course or activity context and respects "Allow AI tools for this course" on the Moodle versions that have that setting. |
+| 2 | **Moodle AI (`core_ai`)** — the built-in subsystem, used when the hub is not installed or cannot serve the request. It runs in the real course or activity context. |
+
+Where a course turns off "Allow AI tools for this course" (or an activity turns off "Allow AI tools
+in this activity", Moodle 5.1+), the AI tabs show the notice and nothing is sent to either source,
+the AI Hub included.
 
 When neither is available, the AI tabs show a short notice instead of the generator. If the AI Hub
 is installed and personal keys are enabled there, the notice links the teacher to **AI Hub → My AI

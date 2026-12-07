@@ -1,12 +1,12 @@
 # 🧪 Automated Tests
 
-StudioLMS ships with **278 PHPUnit test cases**, **355 JavaScript tests** and a **85-scenario Behat suite**, run on every CI push across the full matrix (Moodle 4.5 → 5.x, PostgreSQL & MariaDB).
+StudioLMS ships with **284 PHPUnit test cases**, **355 JavaScript tests** and a **85-scenario Behat suite**, run on every CI push across the full matrix (Moodle 4.5 → 5.x, PostgreSQL & MariaDB).
 
 ### PHPUnit — Unit & Integration Tests
 
 | Area | Test files | Cases |
 |------|-----------:|------:|
-| AI (`ai/`, notice of the AI tabs — provider chain, generators, payload parsing, chat) | 5 | 65 |
+| AI (`ai/`, `local/ai_policy`, notice of the AI tabs — provider chain, generators, payload parsing, chat, usage policy) | 6 | 71 |
 | AI web services (`external/generate_*`, `generate_endpoints`, `chat_message`) | 13 | 42 |
 | Template web services (save, get, delete, favourite, import, export) | 6 | 56 |
 | Events | 3 | 10 |
@@ -14,7 +14,7 @@ StudioLMS ships with **278 PHPUnit test cases**, **355 JavaScript tests** and a 
 | Editor integration (`plugininfo`, hook callbacks, editor stylesheet) | 3 | 23 |
 | Templates and presets (card, chart, hover classes, block alignment and width, ready-made layouts, texts) | 10 | 56 |
 | Database definitions and data generator | 2 | 5 |
-| **Total** | **43** | **278** |
+| **Total** | **44** | **284** |
 
 ```bash
 vendor/bin/phpunit --testsuite tiny_studiolms_testsuite

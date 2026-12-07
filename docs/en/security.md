@@ -35,6 +35,9 @@ remove, so the plugin sanitises them itself before anything reaches the editor p
 
 * No API keys are stored and no HTTP request is made to an AI provider by this plugin — see
   [AI & Third-party Services](#ai).
+* Where a course or activity turned off its AI tools (Moodle 5.1+), the server refuses the AI
+  request before choosing a source, so neither the AI Hub nor `core_ai` receives anything, even
+  through a direct web service call.
 
 ### Privacy API
 

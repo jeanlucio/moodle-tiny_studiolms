@@ -52,6 +52,7 @@ $string['ai_chat_preset_not_found'] = 'O layout "{$a}" não foi encontrado na bi
 $string['ai_chat_send'] = 'Enviar';
 $string['ai_chat_title'] = 'Assistente IA';
 $string['ai_chat_you'] = 'Você';
+$string['ai_disabledincourse'] = 'As ferramentas de IA estão desativadas neste curso.';
 $string['ai_generate'] = 'Gerar';
 $string['ai_generate_text_error'] = 'A IA não conseguiu gerar o conteúdo solicitado. Tente novamente.';
 $string['ai_generating'] = 'Gerando...';

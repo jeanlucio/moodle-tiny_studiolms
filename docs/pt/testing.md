@@ -1,6 +1,6 @@
 # 🧪 Testes Automatizados
 
-O StudioLMS inclui **278 casos de teste PHPUnit** em **43 arquivos**, **355 testes de JavaScript** em **56 arquivos**, mais uma suíte Behat com
+O StudioLMS inclui **284 casos de teste PHPUnit** em **44 arquivos**, **355 testes de JavaScript** em **56 arquivos**, mais uma suíte Behat com
 **85 cenários** em **21 arquivos de feature**, executados em todo push de CI na matriz completa
 (Moodle 4.5 → 5.x, PostgreSQL e MariaDB).
 
@@ -8,9 +8,10 @@ O StudioLMS inclui **278 casos de teste PHPUnit** em **43 arquivos**, **355 test
 
 | Arquivo de teste | Casos | O que é coberto |
 |-------------------|------:|------------------|
-| `ai/chat_test.php` | 15 | Montagem do prompt de sistema do chat (inclui presets fornecidos, omite a seção quando nenhum é dado, tolera JSON de preset malformado, documenta os dois tipos de ação) e que uma resposta do modelo fora de JSON é limpa exatamente como o caminho JSON, nunca devolvida crua |
+| `ai/chat_test.php` | 16 | Montagem do prompt de sistema do chat (inclui presets fornecidos, omite a seção quando nenhum é dado, tolera JSON de preset malformado, documenta os dois tipos de ação), que uma resposta do modelo fora de JSON é limpa exatamente como o caminho JSON, nunca devolvida crua, e que uma resposta que não é texto não quebra o chat |
 | `ai/generator_test.php` | 13 | O caminho seguro de "nenhuma IA configurada" em todo gerador e no `call_chat`; uma falha de provedor aparecendo como erro do próprio gerador (nunca como "não configurado"), com o detalhe cru fora da resposta; `generate_block` interpretando uma resposta do hub, rejeitando um tipo de bloco desconhecido e purificando marcação numa config genérica de IA (a regressão de mXSS via `<noscript>`); a mesma purificação para `generate_preset`; histórico de chat achatado em linhas rotuladas por papel; a lista de ícones permitidos aplicada de ponta a ponta via `generate_infographic_steps`/`generate_infographic` e testada diretamente por reflexão, inclusive um payload tentando escapar de um atributo de classe |
-| `ai/provider_chain_test.php` | 12 | A cadeia local_aihub → core_ai: nada é tentado quando nenhum dos dois está disponível; um sucesso do hub é devolvido como está e registrado sob o componente deste plugin; uma falha do hub sem fallback para o core_ai mantém a mensagem de falha do próprio hub |
+| `ai/provider_chain_test.php` | 14 | A cadeia local_aihub → core_ai: nada é tentado quando nenhum dos dois está disponível; um sucesso do hub é devolvido como está e registrado sob o componente deste plugin; uma falha do hub sem fallback para o core_ai mantém a mensagem de falha do próprio hub; quem não aceitou a política de IA é recusado; onde o curso ou a atividade desligou as ferramentas de IA, o pedido é recusado antes de qualquer fonte e nem o AI Hub nem o core_ai recebem nada |
+| `local/ai_policy_test.php` | 3 | A política de uso de IA no servidor: o usuário é recusado até aceitá-la, um pedido sem usuário passa, e a resposta vale para um único usuário |
 | `event/template_created_test.php` | 3 | O evento dispara com os dados corretos e pode ser acionado/observado; a string do nome resolve |
 | `event/template_deleted_test.php` | 6 | A descrição inclui o nome do modelo quando fornecido e o omite quando não; o evento pode ser acionado/observado; a string do nome resolve |
 | `external/chat_message_test.php` | 4 | Rejeição de convidado; checagem de capability; papéis de mensagem inválidos removidos do histórico; histórico cortado no máximo configurado; ausência de IA lança um `moodle_exception` limpo |
