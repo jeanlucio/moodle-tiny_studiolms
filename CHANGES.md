@@ -4,6 +4,22 @@ All notable changes to this plugin are documented here.
 
 ---
 
+## [v1.0.3] — 2026-12-08
+
+### Changed
+- A YouTube video in a card is now embedded in YouTube's privacy-enhanced mode (`youtube-nocookie.com`), which
+  sets no tracking cookies on the people who open the page until they play the video, and a Vimeo video with
+  do-not-track (`dnt=1`). Videos already in the content keep their address: insert them again to switch.
+
+### Fixed
+- Where a course or activity turns off "Allow AI tools for this course" (Moodle 5.1+), the AI tabs are no longer
+  offered there and the server refuses AI requests, whatever AI source the site uses, the AI Hub included.
+- The server now refuses an AI request from a user who has not accepted the site's AI usage policy, so a direct
+  call cannot skip the dialogue.
+- An AI tab now opens on the first acceptance of the AI usage policy instead of staying closed until the next try.
+
+---
+
 ## [v1.0.2] — 2026-11-17
 
 ### Fixed

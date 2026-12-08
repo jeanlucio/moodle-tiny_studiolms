@@ -29,7 +29,7 @@ $plugin->version   = 2026113000;        // The current plugin version (Date: YYY
 $plugin->requires  = 2024100700;        // Requires Moodle 4.5+.
 $plugin->supported = [405, 503];
 $plugin->maturity  = MATURITY_STABLE;
-$plugin->release   = 'v1.0.2';
+$plugin->release   = 'v1.0.3';
 $plugin->dependencies = [
     'editor_tiny' => 2024100700,
 ];
