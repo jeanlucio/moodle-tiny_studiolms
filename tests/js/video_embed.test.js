@@ -28,7 +28,8 @@ const assert = require('node:assert/strict');
 
 const parsePromise = import('../../amd/src/blocks/video_embed.js').then((module) => module.parseVideoUrl);
 
-const YOUTUBE = 'https://www.youtube.com/embed/dQw4w9WgXcQ';
+// The privacy-enhanced host: the player sets no tracking cookies until the viewer plays the video.
+const YOUTUBE = 'https://www.youtube-nocookie.com/embed/dQw4w9WgXcQ';
 
 test('every usual form of a YouTube link gives the same embed address', async() => {
     const parse = await parsePromise;
@@ -48,10 +49,10 @@ test('every usual form of a YouTube link gives the same embed address', async() 
     });
 });
 
-test('a Vimeo link gives the player address, keeping the hash of an unlisted video', async() => {
+test('a Vimeo link gives the player address with do-not-track, keeping the hash of an unlisted video', async() => {
     const parse = await parsePromise;
-    const plain = {provider: 'vimeo', embedUrl: 'https://player.vimeo.com/video/76979871'};
-    const unlisted = {provider: 'vimeo', embedUrl: 'https://player.vimeo.com/video/76979871?h=a1b2c3d4e5'};
+    const plain = {provider: 'vimeo', embedUrl: 'https://player.vimeo.com/video/76979871?dnt=1'};
+    const unlisted = {provider: 'vimeo', embedUrl: 'https://player.vimeo.com/video/76979871?h=a1b2c3d4e5&dnt=1'};
 
     assert.deepEqual(parse('https://vimeo.com/76979871'), plain);
     assert.deepEqual(parse('https://www.vimeo.com/76979871'), plain);

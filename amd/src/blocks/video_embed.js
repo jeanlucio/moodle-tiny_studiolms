@@ -55,7 +55,8 @@ const youtubeEmbed = (url) => {
     } else if (YOUTUBE_HOSTS.includes(host) && YOUTUBE_PATHS.includes(first)) {
         id = second;
     }
-    return YOUTUBE_ID.test(id ?? '') ? `https://www.youtube.com/embed/${id}` : null;
+    // The privacy-enhanced host sets no tracking cookies on the viewers of the page until they play the video.
+    return YOUTUBE_ID.test(id ?? '') ? `https://www.youtube-nocookie.com/embed/${id}` : null;
 };
 
 /**
@@ -79,7 +80,9 @@ const vimeoEmbed = (url) => {
         return null;
     }
     const privateHash = [hash, url.searchParams.get('h')].find((candidate) => VIMEO_HASH.test(candidate ?? ''));
-    return `https://player.vimeo.com/video/${id}${privateHash ? `?h=${privateHash}` : ''}`;
+    // Do-not-track: the player keeps no session data or cookies about the viewers of the page.
+    const query = new URLSearchParams(privateHash ? {h: privateHash, dnt: '1'} : {dnt: '1'});
+    return `https://player.vimeo.com/video/${id}?${query}`;
 };
 
 /**
