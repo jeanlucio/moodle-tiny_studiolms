@@ -4450,6 +4450,10 @@ body #region-main [data-slms-block-type] a.slms-pc-link.slms-pc-link:not(.btn):f
     content: "✅ ";
 }
 
+.slms-widget-assigninfo .slms-widget-marker::before {
+    content: "📝 ";
+}
+
 /* The note above the cards of the Widgets tab takes the whole row of the grid. */
 .tiny_studiolms .slms-widgets-note {
     grid-column: 1 / -1;

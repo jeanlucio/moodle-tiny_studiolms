@@ -33,6 +33,7 @@ export const MARKERS = {
     forumstats: 'FORUMSTATS',
     coursemap: 'COURSEMAP',
     quizinfo: 'QUIZINFO',
+    assigninfo: 'ASSIGNINFO',
 };
 
 export const COURSEMAP_CURRENT = ['date', 'progress'];

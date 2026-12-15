@@ -38,7 +38,7 @@ import {
 /**
  * Builds a widget block.
  *
- * @param {string} widget Identifier of the widget in the filter (forumstats, coursemap or quizinfo).
+ * @param {string} widget Identifier of the widget in the filter (forumstats, coursemap, quizinfo or assigninfo).
  * @param {string} id Identifier of the block.
  * @param {string} icon Emoji of the card.
  * @param {object} defaultData The options of the widget, with their defaults.
@@ -124,4 +124,5 @@ export const Widgets = {
         openCourseMapOptions
     ),
     widgetQuizInfo: makeWidget('quizinfo', 'widgetQuizInfo', '✅', {}, null, null),
+    widgetAssignInfo: makeWidget('assigninfo', 'widgetAssignInfo', '📝', {}, null, null),
 };

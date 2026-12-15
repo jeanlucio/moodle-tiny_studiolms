@@ -44,6 +44,7 @@ test('the simple marker of each widget is just its name in brackets', () => {
     assert.equal(markers.buildMarker('forumstats'), '[FORUMSTATS]');
     assert.equal(markers.buildMarker('coursemap'), '[COURSEMAP]');
     assert.equal(markers.buildMarker('quizinfo'), '[QUIZINFO]');
+    assert.equal(markers.buildMarker('assigninfo'), '[ASSIGNINFO]');
     assert.equal(markers.buildMarker('classpanel'), '');
     assert.equal(markers.buildMarker('__proto__'), '');
 });
@@ -80,7 +81,12 @@ test('what the map writes it reads back, and a marker that says nothing gives th
 
 test('the contract and the marker names are the ones of the filter', () => {
     assert.equal(markers.CONTRACT, 1);
-    assert.deepEqual(markers.MARKERS, {forumstats: 'FORUMSTATS', coursemap: 'COURSEMAP', quizinfo: 'QUIZINFO'});
+    assert.deepEqual(markers.MARKERS, {
+        forumstats: 'FORUMSTATS',
+        coursemap: 'COURSEMAP',
+        quizinfo: 'QUIZINFO',
+        assigninfo: 'ASSIGNINFO',
+    });
     assert.match(read('classes/plugininfo.php'), /private const WIDGETS_CONTRACT = 1;/);
 });
 
@@ -91,7 +97,9 @@ test('the widget blocks are not components: they are offered by their own tab, a
     assert.ok(!/^\s+widget[A-Z]\w*,$/m.test(registry), 'a widget block is in the Blocks list of the components');
     assert.match(registry, /export const widgetBlocks = \(enabled\) => Object\.values\(Widgets\)\.filter/);
     assert.match(registry, /return Object\.hasOwn\(Widgets, id\) \? Widgets\[id\] : undefined;/);
-    ['widgetForumStats', 'widgetCourseMap', 'widgetQuizInfo'].forEach((id) => assert.match(widgets, new RegExp(`'${id}'`), id));
+    ['widgetForumStats', 'widgetCourseMap', 'widgetQuizInfo', 'widgetAssignInfo'].forEach((id) => {
+        assert.match(widgets, new RegExp(`'${id}'`), id);
+    });
 });
 
 test('the tab is wired from the server to the Studio and is removed when there is no widget to offer', () => {
@@ -114,6 +122,9 @@ test('the marker is hidden on a page and drawn in the editor, the canvas and the
 
         assert.match(css, /\.slms-widget-marker \{\s+display: none;/, file);
         assert.match(css, /\.slms-widget-block:empty \{\s+display: none;/, file);
+        Object.keys(markers.MARKERS).forEach((widget) => {
+            assert.ok(css.includes(`.slms-widget-${widget} .slms-widget-marker::before {`), `${file}: ${widget}`);
+        });
         assert.match(
             css,
             new RegExp('\\.mce-content-body \\.slms-widget-marker,\\s+\\.slms-canvas-block-preview \\.slms-widget-marker,'
@@ -136,7 +147,8 @@ test('the marker is hidden on a page and drawn in the editor, the canvas and the
         const needed = [
             'tab_widgets', 'widgets_intro', 'widgets_inactive', 'toolbar_widget_options',
             'block_widget_forumstats_title', 'block_widget_coursemap_title', 'block_widget_quizinfo_title',
-            'widget_forumstats_note', 'widget_coursemap_note', 'widget_quizinfo_note',
+            'block_widget_assigninfo_title',
+            'widget_forumstats_note', 'widget_coursemap_note', 'widget_quizinfo_note', 'widget_assigninfo_note',
             'widget_current_label', 'widget_current_date', 'widget_current_progress', 'widget_current_hint',
             'widget_style_label', 'widget_style_auto', 'widget_style_steps', 'widget_style_tiles', 'widget_style_hint',
         ];
