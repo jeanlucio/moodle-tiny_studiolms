@@ -28,6 +28,8 @@ It is a TinyMCE sub-plugin, so it works wherever the Moodle editor does, and it 
 📚 **[Full documentation](https://jeanlucio.github.io/moodle-tiny_studiolms/)** — all 19 blocks,
 screenshots, AI features and where the AI comes from, the integrations with the other StudioLMS plugins, the automated tests, and security details.
 
+🎬 **[Video walkthrough (YouTube)](https://youtu.be/mLzMK5Wl_P8)** — 3-minute overview of the plugin ([also in Portuguese](https://youtu.be/zikJOdI-RJk)).
+
 ### 📦 Requirements
 
 | Component | Version |
@@ -83,6 +85,8 @@ TinyMCE, então funciona onde o editor do Moodle funciona, e é o editor da
 
 📚 **[Documentação completa](https://jeanlucio.github.io/moodle-tiny_studiolms/pt.html)** — os 19
 blocos, capturas de tela, recursos de IA e de onde vem a IA, as integrações com os outros plugins do StudioLMS, os testes automatizados, e detalhes de segurança.
+
+🎬 **[Vídeo demonstrativo (YouTube)](https://youtu.be/zikJOdI-RJk)** — visão geral de 3 minutos do plugin ([também em inglês](https://youtu.be/mLzMK5Wl_P8)).
 
 ### 📦 Requisitos
 

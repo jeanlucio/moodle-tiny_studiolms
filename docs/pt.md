@@ -25,6 +25,11 @@ TinyMCE, então funciona onde o editor do Moodle funciona, e é o editor da
 
 <p class="page-hint">👈 Use o menu lateral para ir direto a qualquer seção desta página.</p>
 
+<div class="video-embed">
+  <iframe src="https://www.youtube-nocookie.com/embed/zikJOdI-RJk" title="StudioLMS Editor — Demonstração do plugin para Moodle (Português)" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+</div>
+<p class="video-caption">🎬 <a href="https://youtu.be/zikJOdI-RJk" target="_blank" rel="noopener">Assistir no YouTube (Português)</a> · <a href="https://youtu.be/mLzMK5Wl_P8" target="_blank" rel="noopener">Watch in English</a></p>
+
 ---
 
 <span id="screenshots"></span>

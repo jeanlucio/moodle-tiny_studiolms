@@ -25,6 +25,11 @@ It is a TinyMCE sub-plugin, so it works wherever the Moodle editor does, and it 
 
 <p class="page-hint">👈 Use the sidebar to jump to any section on this page.</p>
 
+<div class="video-embed">
+  <iframe src="https://www.youtube-nocookie.com/embed/mLzMK5Wl_P8" title="StudioLMS Editor — Moodle Plugin Walkthrough (English)" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+</div>
+<p class="video-caption">🎬 <a href="https://youtu.be/mLzMK5Wl_P8" target="_blank" rel="noopener">Watch on YouTube (English)</a> · <a href="https://youtu.be/zikJOdI-RJk" target="_blank" rel="noopener">Assistir em Português</a></p>
+
 ---
 
 <span id="screenshots"></span>
