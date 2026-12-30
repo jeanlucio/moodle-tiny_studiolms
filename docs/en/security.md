@@ -1,4 +1,4 @@
-# 🔐 Security & Compliance
+# 🔐 Security & Privacy
 
 ### Access control
 

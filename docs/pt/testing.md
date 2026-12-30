@@ -100,4 +100,4 @@ vendor/bin/behat --tags=@tiny_studiolms --profile=chrome
 
 Sete dos vinte arquivos de feature são testes de regressão de segurança, um para cada correção
 produzida por duas rodadas de auditoria de segurança contra este plugin — veja
-[Segurança e Conformidade](/pt.html#security) para o que cada um protege.
+[Segurança e Privacidade](/pt.html#security) para o que cada um protege.

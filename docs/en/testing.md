@@ -94,4 +94,4 @@ php admin/tool/behat/cli/init.php
 vendor/bin/behat --tags=@tiny_studiolms --profile=chrome
 ```
 
-Seven of the twenty feature files are security regression tests, one per fix produced by two rounds of a security audit against this plugin — see [Security & Compliance](/#security) for what each defends against.
+Seven of the twenty feature files are security regression tests, one per fix produced by two rounds of a security audit against this plugin — see [Security & Privacy](/#security) for what each defends against.
